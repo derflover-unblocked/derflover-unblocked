@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050909">
+<title>DERFlover UNBLOCKED</title>
+<style>
+:root{
+  --bg:#050909;--surface:#0b1717;--surface2:#102020;--line:#174744;
+  --teal:#19e0ca;--teal2:#0e9f91;--text:#e9fffc;--muted:#8bbab4;
+  --shadow:0 14px 38px #0008;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#10302d 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.5 "Trebuchet MS","Segoe UI",sans-serif;min-height:100vh}
+button,input,select{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.wrap{width:min(1100px,100% - 36px);margin:auto;padding-bottom:70px}
+header{padding:58px 0 30px;border-bottom:1px solid var(--line);position:relative}
+.kicker{color:var(--teal);font-size:.76rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;margin:0 0 12px}
+h1{font-size:clamp(2.4rem,8vw,5.2rem);line-height:.98;letter-spacing:-.055em;margin:0;font-weight:900}
+h1 span{color:var(--teal);font-weight:400}
+header p{color:var(--muted);margin:17px 0 0;max-width:55ch}
+.toolbar{position:sticky;top:0;z-index:10;padding:17px 0 13px;background:#050909eF;backdrop-filter:blur(14px);border-bottom:1px solid #17474480}
+.search{position:relative;margin-bottom:12px}
+.search input{width:100%;padding:14px 16px 14px 44px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text)}
+.search:before{content:"⌕";position:absolute;left:15px;top:5px;font-size:1.7rem;color:var(--teal)}
+.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.btn{border:1px solid var(--teal2);border-radius:999px;background:transparent;color:var(--teal);padding:9px 14px;cursor:pointer;transition:.18s ease}
+.btn:hover,.btn.active{background:var(--teal);color:#03100e;border-color:var(--teal)}
+select.btn{background:var(--surface);color:var(--teal)}
+.count{margin-left:auto;color:var(--muted);font-size:.85rem}
+h2{font-size:1.25rem;color:var(--teal);margin:30px 0 13px;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,245px),1fr));gap:14px}
+.card{position:relative;display:flex;min-height:150px;flex-direction:column;justify-content:space-between;padding:18px;text-decoration:none;color:var(--text);background:linear-gradient(145deg,var(--surface2),var(--surface));border:1px solid var(--line);border-left:4px solid var(--teal2);border-radius:10px;overflow:hidden;transition:transform .18s,border-color .18s,background .18s;box-shadow:0 5px 18px #0003}
+.card:hover{transform:translateY(-3px);border-color:var(--teal);border-left-color:var(--teal);background:linear-gradient(145deg,#15312e,#0b1717)}
+.card-top{display:flex;align-items:center;gap:12px;padding-right:32px}
+.poster{width:54px;height:54px;flex:none;display:grid;place-items:center;border-radius:9px;background:#0a2926;border:1px solid #1b5c55;font-size:1.7rem}
+.kind{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:800}
+.card b{display:block;font-size:1.08rem;line-height:1.25;margin-top:3px}
+.card small{display:block;color:var(--muted);margin-top:12px}
+.heart{position:absolute;right:12px;top:12px;width:34px;height:34px;border:1px solid #28635e;border-radius:50%;background:#06100f;color:var(--muted);font-size:1.15rem;cursor:pointer}
+.heart.on{color:var(--teal);border-color:var(--teal)}
+.empty{display:none;color:var(--muted);padding:32px 0;text-align:center}
+.note{margin-top:42px;padding:17px 18px;border:1px solid var(--line);border-radius:9px;color:var(--muted);background:#091313}
+footer{padding:25px 0;color:var(--muted);font-size:.82rem;text-align:center}
+@media(max-width:560px){.wrap{width:min(100% - 24px,1100px)}header{padding-top:42px}.count{width:100%;margin-left:0}.card{min-height:135px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Your personal media hub</p>
+    <h1>DERFlover <span>UNBLOCKED</span></h1>
+    <p>Games, movies, shows, and more — all in one place.</p>
+  </header>
+
+  <section class="toolbar" aria-label="Media controls">
+    <div class="search"><input id="search" type="search" placeholder="Search games, movies, shows..." aria-label="Search media"></div>
+    <div class="chips" id="filters" aria-label="Filter by category"></div>
+    <div class="controls">
+      <button class="btn" id="random" type="button">🎲 Surprise me</button>
+      <button class="btn" id="favorites" type="button" aria-pressed="false">♥ Favorites</button>
+      <select class="btn" id="sort" aria-label="Sort media">
+        <option value="default">Sort: Default</option>
+        <option value="az">Sort: A–Z</option>
+        <option value="new">Sort: Newest</option>
+      </select>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <main id="sections"></main>
+  <p class="empty" id="empty">Nothing found. Try another search or category.</p>
+
+  <div class="note">
+    <strong style="color:var(--teal)">Customize your hub</strong><br>
+    Add your own media in the <code>MEDIA</code> list near the bottom of this file. Each entry needs a title, category, and link. You can optionally add an emoji, description, or date.
+  </div>
+  <footer>© DERFlover UNBLOCKED · Made for your media collection</footer>
+</div>
+
+<script>
+/*
+  ADD YOUR OWN LINKS HERE.
+  Categories: "Games", "Movies", "Shows"
+  Example:
+  { title:"My Game", category:"Games", url:"https://example.com", icon:"🎮", description:"Browser game", added:"2026-12-03" }
+
+  Items with a blank URL or the example URL are ignored.
+*/
+const MEDIA = [
+  {title:"Coraline",category:"Movies",url:"https://drive.google.com/file/d/1ax6nuJHSFp6XQy0lpMD5JhtUJIn9YnxC/view?usp=drive_link",icon:"🎬",description:"Movie"},
+  {title:"Halloweentown",category:"Movies",url:"https://drive.google.com/file/d/1BhFqROMNgk-Nc2uB_kPIGJtogMqekjYK/view?usp=drive_link",icon:"🎬",description:"Movie"},
+  {title:"The Future Diary",category:"Shows",url:"https://drive.google.com/drive/folders/1r2aVVkZcNDar9XdGuWSIBuG0ADZ1g7gh?usp=drive_link",icon:"📺",description:"Series"}
+];
+
+const CATEGORIES = ["All","Games","Movies","Shows"];
+const FAVORITES_KEY = "derflover-unblocked-favorites";
+let favorites = new Set();
+try { favorites = new Set(JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]")); } catch {}
+let category = "All", favoritesOnly = false, searchText = "", sortMode = "default";
+
+const $ = id => document.getElementById(id);
+const validItems = MEDIA.map((item,index)=>({...item,index})).filter(item =>
+  item.title && item.url && !item.url.includes("example.com")
+);
+
+function saveFavorites(){
+  try { localStorage.setItem(FAVORITES_KEY,JSON.stringify([...favorites])); } catch {}
+}
+function makeCard(item){
+  const card = document.createElement("article");
+  card.className = "card";
+  const link = document.createElement("a");
+  link.className = "card";
+  link.href = item.url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.setAttribute("aria-label",`Open ${item.title}`);
+  const top = document.createElement("div");
+  top.className = "card-top";
+  const poster = document.createElement("span");
+  poster.className = "poster";
+  poster.setAttribute("aria-hidden","true");
+  poster.textContent = item.icon || ({Games:"🎮",Movies:"🎬",Shows:"📺"}[item.category] || "✨");
+  const info = document.createElement("div");
+  const kind = document.createElement("span");
+  kind.className = "kind";
+  kind.textContent = item.category;
+  const title = document.createElement("b");
+  title.textContent = item.title;
+  info.append(kind,title);
+  top.append(poster,info);
+  link.append(top);
+  const description = document.createElement("small");
+  description.textContent = item.description || "Open media ↗";
+  link.append(description);
+  const heart = document.createElement("button");
+  heart.className = "heart" + (favorites.has(item.url) ? " on" : "");
+  heart.type = "button";
+  heart.textContent = favorites.has(item.url) ? "♥" : "♡";
+  heart.setAttribute("aria-label",`${favorites.has(item.url)?"Remove":"Add"} ${item.title} ${favorites.has(item.url)?"from":"to"} favorites`);
+  heart.addEventListener("click",()=>{
+    favorites.has(item.url) ? favorites.delete(item.url) : favorites.add(item.url);
+    saveFavorites();
+    render();
+  });
+  card.append(link,heart);
+  return card;
+}
+function renderFilters(){
+  $("filters").replaceChildren();
+  CATEGORIES.forEach(name=>{
+    const button = document.createElement("button");
+    button.className = "btn" + (category===name?" active":"");
+    button.type = "button";
+    button.textContent = name;
+    button.setAttribute("aria-pressed",String(category===name));
+    button.addEventListener("click",()=>{category=name;render();});
+    $("filters").append(button);
+  });
+}
+function render(){
+  const query = searchText.trim().toLowerCase();
+  let items = validItems.filter(item =>
+    (category==="All" || item.category===category) &&
+    (!favoritesOnly || favorites.has(item.url)) &&
+    (!query || `${item.title} ${item.category} ${item.description||""}`.toLowerCase().includes(query))
+  );
+  if(sortMode==="az") items.sort((a,b)=>a.title.localeCompare(b.title));
+  if(sortMode==="new") items.sort((a,b)=>(Date.parse(b.added)||0)-(Date.parse(a.added)||0)||a.index-b.index);
+
+  const root = $("sections");
+  root.replaceChildren();
+  if(!favoritesOnly && category==="All" && favorites.size){
+    const saved = items.filter(item=>favorites.has(item.url));
+    if(saved.length) addSection("♥ Your favorites",saved);
+  }
+  const groups = category==="All" ? ["Games","Movies","Shows"] : [category];
+  groups.forEach(group=>{
+    const groupItems = items.filter(item=>item.category===group);
+    if(groupItems.length) addSection(group,groupItems);
+  });
+  $("empty").style.display = items.length ? "none" : "block";
+  $("count").textContent = `${items.length} ${items.length===1?"item":"items"}`;
+  $("favorites").classList.toggle("active",favoritesOnly);
+  $("favorites").setAttribute("aria-pressed",String(favoritesOnly));
+  renderFilters();
+}
+function addSection(name,items){
+  const heading = document.createElement("h2");
+  heading.textContent = name;
+  const grid = document.createElement("div");
+  grid.className = "grid";
+  items.forEach(item=>grid.append(makeCard(item)));
+  $("sections").append(heading,grid);
+}
+$("search").addEventListener("input",event=>{searchText=event.target.value;render();});
+$("favorites").addEventListener("click",()=>{favoritesOnly=!favoritesOnly;render();});
+$("sort").addEventListener("change",event=>{sortMode=event.target.value;render();});
+$("random").addEventListener("click",()=>{
+  const cards = [...document.querySelectorAll("#sections a.card")];
+  if(cards.length) window.open(cards[Math.floor(Math.random()*cards.length)].href,"_blank","noopener");
+});
+render();
+</script>
+</body>
+</html>
